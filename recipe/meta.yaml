@@ -1,5 +1,6 @@
 {% set name = "elicito" %}
 {% set version = "0.10.0" %}
+{% set python_min = "3.12" %}
 
 package:
   name: {{ name|lower }}
@@ -10,17 +11,17 @@ source:
   sha256: b7dd8d487a36c3af7acead853ac5e886cfb2dc43590e7e430abad673f4289bb0
 
 build:
-  skip: true  # [win or py<312 or py>313]
+  noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 0
+  number: 1
 
 requirements:
   host:
-    - python
+    - python {{ python_min }}
     - pdm-backend
     - pip
   run:
-    - python
+    - python >={{ python_min }},<3.14
     - numpy >=1.24
     - joblib >=1.4.2
     - xarray >=2025.9.0
@@ -41,7 +42,7 @@ test:
     - pip check
   requires:
     - pip
-    - python
+    - python {{ python_min }}
 
 about:
   home: https://elicito.readthedocs.io
