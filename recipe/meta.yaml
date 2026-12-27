@@ -10,7 +10,7 @@ source:
   sha256: b7dd8d487a36c3af7acead853ac5e886cfb2dc43590e7e430abad673f4289bb0
 
 build:
-  skip: true  # [win]
+  skip: true  # [win or py<312 or py>313]
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
@@ -21,13 +21,18 @@ requirements:
     - pip
   run:
     - python
-    - tqdm >=4.38
     - numpy >=1.24
-    - tensorflow >=2.16,<=2.17
-    - tensorflow-probability >=0.24.0
     - joblib >=1.4.2
-    - tf-keras >=2.16.0
     - xarray >=2025.9.0
+    - cma >=3.4.0
+    - equinox >=0.13.8
+    - h5netcdf >=1.6
+    - h5py >=3.12
+    - jax >=0.12.1
+    - numpyro >=0.22.0
+    - optax >=0.2.9
+    - rich >=13.0
+    - scipy >=1.15
 
 test:
   imports:
